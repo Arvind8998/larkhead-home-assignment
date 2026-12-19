@@ -1,0 +1,104 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: larkfield-retention
+  datasource:
+    # In-memory for the exercise. Everything downstream reads the snapshot, not the
+    # database, so swapping this for a real one is a configuration change.
+    url: jdbc:h2:mem:larkfield;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+    hikari:
+      maximum-pool-size: 8
+  jpa:
+    hibernate:
+      ddl-auto: create
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 500
+        order_inserts: true
+        order_updates: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+larkfield:
+  # The data ends 2026-11-29; the brief asks for the list for the day after.
+  default-list-date: 2026-11-30
+
+  web:
+    allowed-origins: http://localhost:3000
+
+  ingest:
+    data-directory: ./data
+    batch-size: 2000
+
+  scoring:
+    daily-call-capacity: 30
+    minimum-score-to-call: 0.25
+    next-in-line-to-show: 15
+    reachability-horizon-days: 13
+    fragile-tenure-from-day: 4
+    fragile-tenure-to-day: 7
+    fragile-tenure-multiplier: 1.35
+    clinical-program-multiplier: 1.15
+    automation-exhausted-multiplier: 1.20
+    no-timezone-multiplier: 1.25
+    awaiting-reply-bonus: 0.45
+    awaiting-reply-max-age-days: 10
+    automation-exhausted-touch-threshold: 5
+    never-activated-min-tenure-days: 1
+    never-activated-score: 0.72
+    recent-call-cooldown-days: 3
+
+  outreach:
+    min-gap-days: 2
+    max-gap-days: 13
+    winback-gap-threshold-days: 6
+    min-days-between-engine-messages: 3
+    min-days-between-winback-messages: 7
+    preferred-local-send-time: "09:30"
+    max-messages-per-run: 5000
+
+  policy:
+    base-url: http://localhost:8080
+    connect-timeout: 2s
+    read-timeout: 5s
+    max-retries: 3
+    retry-backoff: 200ms
+    # Stop calling the service once it is clearly down, rather than paying the full retry
+    # ladder for every remaining member. Nothing is sent either way.
+    circuit-breaker-threshold: 8
+    circuit-breaker-cooldown: 30s
+
+  measurement:
+    holdout-percent: 10
+    holdout-scope: AUTOMATED
+    holdout-salt: larkfield-retention-2026
+
+logging:
+  level:
+    health.larkfield.retention: INFO
