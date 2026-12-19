@@ -1,0 +1,16 @@
+# Tests run against the real extract in ./data but never contact the policy service:
+# a live check would consume members' contact allowance and would tie CI to another
+# team's uptime. The policy client is covered separately against a mock server.
+larkfield:
+  ingest:
+    data-directory: ./data
+  policy:
+    base-url: http://localhost:59999
+    connect-timeout: 200ms
+    read-timeout: 200ms
+    max-retries: 0
+
+logging:
+  level:
+    health.larkfield.retention: WARN
+    org.hibernate: WARN
