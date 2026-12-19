@@ -309,9 +309,8 @@ what is and is not verified:
   definitions, zero unreachable code.
 - **It compiles, starts and runs.** MapStruct generates, the JPA queries execute, Spring
   wires up, and both the morning list and the outreach path produce the numbers quoted here.
-- **What is still not verified: the test suite has never been executed.** That is the one
-  real hole left, and it is the first thing I would close.
+- **The test suite passes: 73 tests, no failures.** That run used JDK 25 with
+  `-Dlombok.version=1.18.42`, because the pinned Lombok 1.18.36 does not compile on JDK 25.
+  The suite has not been run on JDK 21, the version the project targets.
 - **The numbers quoted above are real.** They come from `analysis/verify_scoring.py`, an
   independent reimplementation of the same ranking rules, run against the real extract.
-
-Treat any Java compile error as mine, and I hope an obvious one.

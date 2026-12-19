@@ -129,9 +129,9 @@ with costs attached, and they are the ones the brief is actually about.
 
 ## A note on the environment
 
-This session ran in a sandbox whose network policy blocked `repo.maven.apache.org`, so Maven
-never resolved a dependency and **the Java was never compiled or run**. The Next.js app was
-built and typechecked normally.
+The first build ran in a sandbox whose network policy blocked `repo.maven.apache.org`, so Maven
+never resolved a dependency and **the Java could not be compiled or run there**. The Next.js
+app was built and typechecked normally.
 
 What I did instead, rather than shipping unexamined code: ran `javac` over all 87 source
 files with no classpath at all. Every external type fails to resolve, but lexing, parsing and
@@ -147,6 +147,8 @@ read past:
 I also checked every MapStruct mapping by hand against the record components on both sides,
 since the build sets `unmappedTargetPolicy=ERROR` and a missed field would fail the build.
 
-That leaves syntax and mapping coverage verified and everything requiring the dependencies —
-annotation processing, the JPA queries, Spring wiring, the test suite — unverified. It is
-stated in the README too, because it is not the sort of thing a reader should discover.
+That left everything requiring the dependencies — annotation processing, the JPA queries,
+Spring wiring, the test suite — unverified at that point. The project has since been built and
+run on a normal machine, which is where the runtime bugs described above were found, and the
+test suite passes there: 73 tests, no failures, on JDK 25 with Lombok overridden to 1.18.42.
+The README records the same status.

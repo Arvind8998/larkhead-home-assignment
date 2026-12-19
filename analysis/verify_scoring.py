@@ -6,11 +6,13 @@ that came from somewhere. Not part of the shipped application.
 """
 import hashlib
 import json
+import os
 from collections import Counter, defaultdict
 
 import pandas as pd
 
-D = '/home/claude/larkfield-retention/data/'
+HERE = os.path.dirname(os.path.abspath(__file__))
+D = os.path.join(HERE, '..', 'data') + '/'
 AS_OF = pd.Timestamp('2026-11-30T00:00:00Z')
 
 RETURN = [
@@ -244,7 +246,7 @@ def main():
         'reasons': dict(reasons),
         'suppressed': dict(suppressed),
     }
-    with open('/home/claude/analysis/expected_2026-11-30.json', 'w') as f:
+    with open(os.path.join(HERE, 'expected_2026-11-30.json'), 'w') as f:
         json.dump(summary, f, indent=2)
 
 

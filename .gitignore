@@ -9,3 +9,6 @@ dist/
 
 # A stray IntelliJ scratch project that sits in this folder; not part of the hand-in
 untitled/
+
+# Written by analysis/verify_scoring.py
+analysis/expected_*.json
